@@ -2,9 +2,9 @@
 
 [Website](https://aoftracker.org/) · [Project overview](https://github.com/AOF-Tracker/AOF-Tracker) · [API reference](https://aoftracker.org/docs) · [Examples](examples/) · [Detection resources](https://aoftracker.org/resources)
 
-AOF Tracker collects reviewed IP addresses, domains and URLs associated with agentic offensive frameworks. These tools use AI agents to plan and carry out security testing or attacks. The feed brings together honeypot sightings, community observations and public research so defenders can compare an alert with earlier activity.
+AOF Tracker collects IP addresses, domains and URLs associated with agentic offensive frameworks. These tools use AI agents to plan and carry out security testing or attacks. The feed brings together honeypot sightings, community observations and public research so defenders can compare an alert with earlier activity.
 
-Use this client to search the feed, inspect sightings, export records to a threat intelligence platform or submit observations for review. It runs on Python 3.10+ with no third-party runtime dependencies.
+Use this client to search the feed, inspect sightings, export records to a threat intelligence platform or publish observations. It runs on Python 3.10+ with no third-party runtime dependencies.
 
 ## Get started
 
@@ -63,9 +63,9 @@ Run from the checkout after installation. The first four commands work without a
 | `python examples/submit.py` | Print a synthetic report template locally. |
 | `python examples/export.py json exports/full --full` | Page through the approved feed and save each response. |
 | `python examples/submit.py reports.json` | Check the shape of your batch locally. |
-| `python examples/submit.py reports.json --submit` | Send your own reviewed observations to the moderation queue. |
+| `python examples/submit.py reports.json --submit` | Publish your validated observations immediately. |
 
-Never submit the synthetic template. Remove private addresses, identifying details, credentials and raw logs. Review the [report schema](https://aoftracker.org/docs#reports) before sending.
+Valid reports publish automatically. New unique indicators may also be shared with the VirusTotal community. Never submit the synthetic template. Remove private addresses, identifying details, credentials and raw logs. Review the [report schema](https://aoftracker.org/docs#reports) before sending.
 
 ## Client methods
 
@@ -75,7 +75,7 @@ Never submit the synthetic template. Remove private addresses, identifying detai
 | `iter_indicators(**filters)` | An iterator that follows `next_offset`. The limit sets page size. |
 | `detail(indicator_id)` | A record with `observations` and `related`, for a UUID from a listing. |
 | `export(format, **filters)` | One `ExportPage` with `content` as bytes, `total` and `next_offset`. |
-| `submit_reports(reports)` | A dict with pending `status`, `ids`, `accepted` and `duplicates`. |
+| `submit_reports(reports)` | A dict with `status` (published, updated or duplicate), `ids`, `accepted`, `updated` and `duplicates`. |
 | `health()` and `stats()` | Service status and aggregate feed statistics. |
 
 [Filters](https://aoftracker.org/docs#search) include `q`, `type`, `value`, `framework`, `source`, `tag`, `min_confidence`, `since`, `updated_since`, `sort`, `limit` and `offset`. Use RFC 3339 timestamps. When syncing, deduplicate by ID and periodically refresh the full snapshot to reconcile withdrawals.

@@ -8,7 +8,7 @@ from aoftracker import Client
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("file", nargs="?", type=Path, help="JSON object containing a reports array")
-parser.add_argument("--submit", action="store_true", help="Send the supplied reports for review")
+parser.add_argument("--submit", action="store_true", help="Publish the supplied reports immediately")
 args = parser.parse_args()
 if args.file is None:
     if args.submit:

@@ -170,7 +170,7 @@ class Client:
         return ExportPage(raw, total, offset)
 
     def submit_reports(self, reports: Sequence[Mapping[str, Any]]) -> JSON:
-        """Submit up to 50 observations for moderation. Never retry a write automatically."""
+        """Publish up to 50 observations immediately. Never retry a write automatically."""
         if not self._key:
             raise AuthenticationError("An API key is required to submit reports")
         if not 1 <= len(reports) <= 50 or not all(isinstance(r, Mapping) for r in reports):
