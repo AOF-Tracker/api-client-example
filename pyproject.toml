@@ -13,8 +13,8 @@ dependencies = []
 [project.urls]
 Homepage = "https://aoftracker.org"
 Documentation = "https://aoftracker.org/docs"
-Repository = "https://github.com/AOF-Tracker/aoftracker-python"
-Issues = "https://github.com/AOF-Tracker/aoftracker-python/issues"
+Repository = "https://github.com/AOF-Tracker/api-client-example"
+Issues = "https://github.com/AOF-Tracker/api-client-example/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]

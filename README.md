@@ -11,15 +11,15 @@ Use this client to search the feed, inspect sightings, export records to a threa
 Install from this repository in a virtual environment.
 
 ```sh
-git clone https://github.com/AOF-Tracker/aoftracker-python.git
-cd aoftracker-python
+git clone https://github.com/AOF-Tracker/api-client-example.git
+cd api-client-example
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install .
 python examples/preview.py
 ```
 
-If you only need the library, run `python -m pip install git+https://github.com/AOF-Tracker/aoftracker-python.git`.
+If you only need the library, run `python -m pip install git+https://github.com/AOF-Tracker/api-client-example.git`.
 
 ```python
 from aoftracker import Client
